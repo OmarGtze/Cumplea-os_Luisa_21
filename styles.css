@@ -1,0 +1,388 @@
+/* ============================================================
+   styles.css — Feliz Cumpleaños Luisa
+   Pixel art / 8-bit retro aesthetic — mobile-first
+   ============================================================ */
+
+/* ── RESET ──────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.hidden { display: none !important; }
+
+/* ── TOKENS ─────────────────────────────────────────────────── */
+:root {
+  --bg:          #0d0820;
+  --pink:        #ff6b9d;
+  --pink-dark:   #880033;
+  --gold:        #ffd93d;
+  --gold-dark:   #886600;
+  --cream:       #fde8c8;
+  --lavender:    #c084fc;
+  --green:       #6bcb77;
+  --text-muted:  #9d8fbc;
+  --border:      rgba(255, 107, 157, 0.35);
+  --scene-accent: #ff6b9d;   /* overridden per scene */
+}
+
+/* ── BASE ───────────────────────────────────────────────────── */
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  color: var(--cream);
+  image-rendering: pixelated;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+}
+
+/* ── SCENE SYSTEM ───────────────────────────────────────────── */
+.scene {
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.scene.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Per-scene background colours */
+[data-scene="welcome"]  { background: #0d0820; --scene-accent: #ff6b9d; }
+[data-scene="ramen"]    { background: #1a0600; --scene-accent: #ff8c42; }
+[data-scene="cafe"]     { background: #0e0800; --scene-accent: #d4a257; }
+[data-scene="sushi"]    { background: #000d20; --scene-accent: #4fc3f7; }
+[data-scene="veggies"]  { background: #001600; --scene-accent: #6bcb77; }
+[data-scene="otters"]   { background: #000e20; --scene-accent: #87ceeb; }
+[data-scene="cats"]     { background: #0f0025; --scene-accent: #c084fc; }
+[data-scene="finale"]   { background: #0d0820; --scene-accent: #ffd93d; }
+
+/* ── BACKGROUND CANVAS (stars / fireworks) ─────────────────── */
+.bg-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ── SCENE CONTENT COLUMN ───────────────────────────────────── */
+.scene-content {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 28px 20px 36px;
+  min-height: 100%;
+}
+
+/* ── WELCOME SCENE ──────────────────────────────────────────── */
+.eyebrow-badge {
+  font-size: 9px;
+  color: var(--gold);
+  border: 2px solid var(--gold);
+  padding: 5px 10px;
+  letter-spacing: 4px;
+  display: inline-block;
+}
+
+.eyebrow-text {
+  font-size: 8px;
+  color: var(--lavender);
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.main-title {
+  font-size: clamp(18px, 5.5vw, 30px);
+  color: var(--pink);
+  text-align: center;
+  line-height: 2;
+  text-shadow:
+    3px 3px 0 var(--pink-dark),
+    6px 6px 0 #440011;
+  text-wrap: balance;
+}
+
+.name-title {
+  font-size: clamp(22px, 7vw, 40px);
+  color: var(--gold);
+  text-align: center;
+  text-shadow:
+    3px 3px 0 var(--gold-dark),
+    6px 6px 0 #443300;
+  animation: float 3s ease-in-out infinite;
+  text-wrap: balance;
+}
+
+.sub-hint {
+  font-size: 8px;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 4px;
+}
+
+/* ── ZONE / SCENE HEADINGS ──────────────────────────────────── */
+.zone-label {
+  font-size: 8px;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.scene-title {
+  font-size: clamp(13px, 3.8vw, 20px);
+  color: var(--scene-accent);
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.6);
+}
+
+.scene-subtitle {
+  font-size: 8px;
+  color: var(--text-muted);
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+/* ── CANVAS WRAPPER ─────────────────────────────────────────── */
+.canvas-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.sprite-canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  cursor: pointer;
+  border: 2px solid var(--border);
+  max-width: 100%;
+  display: block;
+  transition: border-color 0.2s;
+}
+
+.sprite-canvas:hover,
+.sprite-canvas:focus {
+  border-color: var(--scene-accent);
+  outline: none;
+}
+
+.tap-hint {
+  font-size: 8px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ── PIXEL BUTTON ───────────────────────────────────────────── */
+.pixel-btn {
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-size: 10px;
+  color: #0d0820;
+  background: var(--gold);
+  border: none;
+  padding: 13px 22px;
+  cursor: pointer;
+  display: inline-block;
+  line-height: 1;
+  /* Pixel-style drop shadow */
+  box-shadow:
+    0  4px 0 0 var(--gold-dark),
+    4px 0  0 0 var(--gold-dark),
+    4px 4px 0 0 #442200;
+  transition: transform 0.08s, box-shadow 0.08s;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pixel-btn:hover {
+  background: #ffe880;
+}
+
+.pixel-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow:
+    0  1px 0 0 var(--gold-dark),
+    1px 0  0 0 var(--gold-dark),
+    1px 1px 0 0 #442200;
+}
+
+.pixel-btn:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 3px;
+}
+
+.start-btn {
+  animation: pulse-btn 1.6s ease-in-out infinite;
+}
+
+/* ── POPUP MESSAGE ──────────────────────────────────────────── */
+.pop-msg {
+  background: #120a2e;
+  border: 2px solid var(--scene-accent);
+  padding: 16px 18px;
+  max-width: 290px;
+  color: var(--cream);
+  font-size: 9px;
+  line-height: 2;
+  text-align: center;
+  box-shadow: 4px 4px 0 rgba(0,0,0,0.5);
+  animation: slide-up 0.25s ease;
+}
+
+.pop-msg.hidden { display: none; }
+
+/* ── FINALE ─────────────────────────────────────────────────── */
+.finale-content {
+  gap: 18px;
+}
+
+.finale-title {
+  font-size: clamp(16px, 5vw, 26px);
+  color: var(--gold);
+  text-align: center;
+  text-shadow: 3px 3px 0 var(--gold-dark);
+  animation: float 2s ease-in-out infinite;
+  text-wrap: balance;
+}
+
+/* ── LOVE LETTER ────────────────────────────────────────────── */
+/*
+   The letter deliberately breaks the pixel aesthetic —
+   it's meant to feel like a real letter found inside the game.
+*/
+.letter-wrap {
+  width: 100%;
+  max-width: 340px;
+  max-height: 52vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.letter-wrap.hidden { display: none; }
+
+.letter-paper {
+  background: #fef9ef;
+  border: 2px solid #d4a257;
+  padding: 24px 22px;
+  /* Override pixel font for legibility in the letter */
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7.5px;
+  line-height: 2.2;
+  color: #1a1040;
+  box-shadow:
+    4px 4px 0 #886600,
+    8px 8px 0 rgba(0,0,0,0.25);
+  animation: slide-up 0.4s ease;
+}
+
+.letter-paper p {
+  margin-bottom: 12px;
+}
+
+.letter-date {
+  color: #886600;
+  text-align: right;
+  margin-bottom: 20px !important;
+  font-size: 7px;
+}
+
+.letter-head {
+  font-size: 9px;
+  color: #cc2244;
+  text-align: center;
+  margin-bottom: 20px;
+  line-height: 1.8;
+  text-wrap: balance;
+}
+
+.letter-sign {
+  color: #cc2244;
+  text-align: right;
+  margin-top: 20px !important;
+  margin-bottom: 0 !important;
+}
+
+/* ── ANIMATIONS ─────────────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+@keyframes pulse-btn {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.04); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.blink-text {
+  animation: blink 1.4s step-end infinite;
+}
+
+/* ── RESPONSIVE ADJUSTMENTS ─────────────────────────────────── */
+
+/* Very small phones (SE, etc.) */
+@media (max-height: 600px) {
+  .scene-content { gap: 10px; padding: 16px 16px 24px; }
+  .main-title    { font-size: 16px; }
+  .name-title    { font-size: 20px; }
+}
+
+/* Wider screens — widen the content column */
+@media (min-width: 520px) {
+  .scene-content { max-width: 500px; }
+}
+
+/* Desktop — more generous spacing */
+@media (min-width: 768px) {
+  .scene-content {
+    max-width: 560px;
+    gap: 20px;
+    padding: 40px 32px;
+  }
+  .letter-paper  { font-size: 8.5px; }
+  .main-title    { font-size: 32px; }
+  .name-title    { font-size: 44px; }
+  .scene-title   { font-size: 22px; }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .name-title,
+  .finale-title,
+  .start-btn,
+  .blink-text {
+    animation: none;
+  }
+  .scene { transition: opacity 0.15s ease; }
+}

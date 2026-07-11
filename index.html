@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Feliz Cumpleaños Luisa 💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════════════════
+       ESCENA 1 — BIENVENIDA
+       ══════════════════════════════════════════════════════════ -->
+  <section class="scene active" id="scene-welcome" data-scene="welcome">
+    <canvas class="bg-canvas" id="stars-canvas"></canvas>
+    <div class="scene-content">
+      <span class="eyebrow-badge">✦ 1-UP ✦</span>
+      <p class="eyebrow-text">NIVEL 21 DESBLOQUEADO</p>
+      <h1 class="main-title">FELIZ<br>CUMPLEAÑOS</h1>
+      <h2 class="name-title">✨ LUISA ✨</h2>
+      <canvas id="welcome-canvas" width="280" height="72"></canvas>
+      <button class="pixel-btn start-btn" id="start-btn">▶ PRESS START ◀</button>
+      <p class="sub-hint">[ una aventura hecha solo para ti ]</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       ESCENA 2 — RAMEN WORLD
+       ══════════════════════════════════════════════════════════ -->
+  <section class="scene" id="scene-ramen" data-scene="ramen">
+    <div class="scene-content">
+      <p class="zone-label">— ZONA 01 —</p>
+      <h2 class="scene-title">🍜 RAMEN WORLD</h2>
+      <div class="canvas-wrap">
+        <canvas id="ramen-canvas" width="280" height="180"
+                class="sprite-canvas" data-msg="ramen"></canvas>
+        <p class="tap-hint blink-text">[ toca el ramen ]</p>
+      </div>
+      <div class="pop-msg hidden" id="msg-ramen">
+        <p>Como el caldo que calienta por dentro… así me haces sentir tú a mí. 🍜❤️</p>
+      </div>
+      <button class="pixel-btn next-btn" data-next="scene-cafe">SIGUIENTE ▶</button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       ESCENA 3 — CAFÉ CORNER
+       ══════════════════════════════════════════════════════════ -->
+  <section class="scene" id="scene-cafe" data-scene="cafe">
+    <div class="scene-content">
+      <p class="zone-label">— ZONA 02 —</p>
+      <h2 class="scene-title">☕ CAFÉ CORNER</h2>
+      <div class="canvas-wrap">
+        <canvas id="cafe-canvas" width="280" height="180"
+                class="sprite-canvas" data-msg="cafe"></canvas>
+        <p class="tap-hint blink-text">[ toca el café ]</p>
+      </div>
+      <div class="pop-msg hidden" id="msg-cafe">
+        <p>Eres mi café favorito: imposible empezar el día sin ti. ☕💕</p>
+      </div>
+      <button class="pixel-btn next-btn" data-next="scene-sushi">SIGUIENTE ▶</button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       ESCENA 4 — SUSHI GARDEN
+       ══════════════════════════════════════════════════════════ -->
+  <section class="scene" id="scene-sushi" data-scene="sushi">
+    <div class="scene-content">
+      <p class="zone-label">— ZONA 03 —</p>
+      <h2 class="scene-title">🍣 SUSHI GARDEN</h2>
+      <div class="canvas-wrap">
+        <canvas id="sushi-canvas" width="280" height="180"
+                class="sprite-canvas" data-msg="sushi"></canvas>
+        <p class="tap-hint blink-text">[ toca el sushi ]</p>
+      </div>
+      <div class="pop-msg hidden" id="msg-sushi">
+        <p>Contigo todo sabe mejor… hasta el wasabi. 🍣💖</p>
+      </div>
+      <button class="pixel-btn next-btn" data-next="scene-veggies">SIGUIENTE ▶</button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       ESCENA 5 — DR. LUISA (Nutrióloga)
+       ══════════════════════════════════════════════════════════ -->
+  <section class="scene" id="scene-veggies" data-scene="veggies">
+    <div class="scene-content">
+      <p class="zone-label">— ZONA 04 —</p>
+      <h2 class="scene-title">🥦 Nutrióloga Luisa</h2>
+      <p class="scene-subtitle">Nutrióloga &amp; Superhéroe</p>
+      <div class="canvas-wrap">
+        <canvas id="veggies-canvas" width="280" height="180"
+                class="sprite-canvas" data-msg="veggies"></canvas>
+        <p class="tap-hint blink-text">[ toca las verduras ]</p>
+      </div>
+      <div class="pop-msg hidden" id="msg-veggies">
+        <p>La persona más inteligente y hermosa que conozco. Tu pasión me inspira. 💚🥕</p>
+      </div>
+      <button class="pixel-btn next-btn" data-next="scene-otters">SIGUIENTE ▶</button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       ESCENA 6 — OTTER LAND
+       ══════════════════════════════════════════════════════════ -->
+  <section class="scene" id="scene-otters" data-scene="otters">
+    <div class="scene-content">
+      <p class="zone-label">— ZONA 05 —</p>
+      <h2 class="scene-title">🦦 OTTER LAND</h2>
+      <div class="canvas-wrap">
+        <canvas id="otters-canvas" width="280" height="180"
+                class="sprite-canvas" data-msg="otters"></canvas>
+        <p class="tap-hint blink-text">[ toca las nutrias ]</p>
+      </div>
+      <div class="pop-msg hidden" id="msg-otters">
+        <p>Las nutrias se toman de la mano para no separarse… así quiero estar siempre contigo. 🦦🤝🦦</p>
+      </div>
+      <button class="pixel-btn next-btn" data-next="scene-cats">SIGUIENTE ▶</button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       ESCENA 7 — CAT CAFÉ
+       ══════════════════════════════════════════════════════════ -->
+  <section class="scene" id="scene-cats" data-scene="cats">
+    <div class="scene-content">
+      <p class="zone-label">— ZONA 06 —</p>
+      <h2 class="scene-title">🐱 CAT CAFÉ</h2>
+      <div class="canvas-wrap">
+        <canvas id="cats-canvas" width="280" height="180"
+                class="sprite-canvas" data-msg="cats"></canvas>
+        <p class="tap-hint blink-text">[ toca los gatitos ]</p>
+      </div>
+      <div class="pop-msg hidden" id="msg-cats">
+        <p>Así como los gatitos ronronean de amor… así ronronea mi corazón cuando pienso en ti. 🐱💕</p>
+      </div>
+      <button class="pixel-btn next-btn" data-next="scene-finale">SIGUIENTE ▶</button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       ESCENA 8 — FINALE: PASTEL Y CARTA
+       ══════════════════════════════════════════════════════════ -->
+  <section class="scene" id="scene-finale" data-scene="finale">
+    <canvas class="bg-canvas" id="fireworks-canvas"></canvas>
+    <div class="scene-content finale-content">
+      <h2 class="finale-title">¡FELICES 21! 🎂</h2>
+      <div class="canvas-wrap">
+        <canvas id="cake-canvas" width="240" height="220"
+                class="sprite-canvas" data-msg="cake"></canvas>
+        <p class="tap-hint blink-text" id="cake-hint">[ toca el pastel para tu carta ]</p>
+      </div>
+
+      <!--
+        ╔══════════════════════════════════════════╗
+        ║  CARTA FINAL — modifica el texto aquí   ║
+        ╚══════════════════════════════════════════╝
+      -->
+      <div class="letter-wrap hidden" id="letter-wrap">
+        <div class="letter-paper">
+          <p class="letter-date">Julio 2025</p>
+          <h3 class="letter-head">💌 Para Luisa, con amor</h3>
+          <p>Mi amor,</p>
+          <p>Hoy cumples 21 años y quiero que sepas que eres la persona más especial de mi vida. Cada momento contigo es mi parte favorita del día.</p>
+          <p>Gracias por ser la nutrióloga más brillante del universo 🥦, por compartir conmigo tu ramen 🍜, tu sushi 🍣, tu café ☕ y tu amor incondicional.</p>
+          <p>Tu sonrisa, tu inteligencia, tu manera única de ver el mundo… todo en ti me enamora más cada día que pasa.</p>
+          <p>Que este nuevo año esté lleno de aventuras, logros enormes y muchos momentos juntos. Mereces todo lo bueno del mundo, y más.</p>
+          <p>Te amo más de lo que cualquier pixel puede expresar.</p>
+          <p class="letter-sign">— Con todo mi corazón, siempre tuyo 💖</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
